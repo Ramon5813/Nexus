@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NEXUS</title>
+
+    <!-- GOOGLE FONTS -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- STYLE -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- CHART -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="bg-grid"></div>
+
+    <div class="bg-glow glow-1"></div>
+
+    <div class="bg-glow glow-2"></div>
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <h1>NEXUS</h1>
+
+            <span>HYBRID SYSTEM</span>
+
+        </div>
+
+
+        <!-- MENU -->
+        <div class="sidebar-menu">
+
+            <button
+                class="menu-btn active"
+                data-target="dashboardSection"
+            >
+                Dashboard
+            </button>
+
+            <button
+                class="menu-btn"
+                data-target="calendarSection"
+            >
+                Calendário
+            </button>
+
+            <button
+                class="menu-btn"
+                data-target="trainingSection"
+            >
+                Treinos
+            </button>
+
+            <button
+                class="menu-btn"
+                data-target="goalsSection"
+            >
+                Metas
+            </button>
+
+            <button
+                class="menu-btn"
+                data-target="evolutionSection"
+            >
+                Evolução
+            </button>
+
+            <button
+                class="menu-btn"
+                data-target="historySection"
+            >
+                Histórico
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+
+        <!-- HERO -->
+        <section
+            class="hero"
+            id="dashboardSection"
+        >
+
+            <div class="hero-left">
+
+                <h2 id="welcomeText">
+                    WELCOME BACK
+                </h2>
+
+                <p>
+                    Sistema híbrido de performance
+                </p>
+
+            </div>
+
+            <div class="hero-right">
+
+                <div class="status-box">
+
+                    <span>DATA</span>
+
+                    <strong id="currentDate">
+                        00/00/0000
+                    </strong>
+
+                </div>
+
+                <div class="status-box">
+
+                    <span>TREINOS</span>
+
+                    <strong id="completedWorkouts">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+        <section class="dashboard-grid">
+
+            <!-- PROGRESS -->
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <h3>PROGRESSO SEMANAL</h3>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill"
+                    ></div>
+
+                </div>
+
+                <div class="progress-info">
+
+                    <div>
+
+                        <small>Conclusão</small>
+
+                        <strong id="progressPercent">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PESO -->
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <h3>PESO SEMANAL</h3>
+
+                </div>
+
+                <div class="weight-content">
+
+                    <input
+                        type="number"
+                        id="weightInput"
+                        placeholder="Peso atual"
+                    >
+
+                    <button id="saveWeightBtn">
+
+                        Salvar Peso
+
+                    </button>
+
+                    <p id="weightUpdateInfo">
+
+                        Atualização semanal
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ÁGUA -->
+            <div class="dashboard-card">
+
+                <div class="card-title">
+
+                    <h3>HIDRATAÇÃO</h3>
+
+                    <span id="waterValue">
+                        0ml
+                    </span>
+
+                </div>
+
+                <div class="water-progress">
+
+                    <div
+                        class="water-fill"
+                        id="waterFill"
+                    ></div>
+
+                </div>
+
+                <div class="water-buttons">
+
+                    <button
+                        class="water-btn"
+                        data-water="100"
+                    >
+                        +100ml
+                    </button>
+
+                    <button
+                        class="water-btn"
+                        data-water="300"
+                    >
+                        +300ml
+                    </button>
+
+                    <button
+                        class="water-btn"
+                        data-water="500"
+                    >
+                        +500ml
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALENDÁRIO -->
+        <section
+            id="calendarSection"
+        >
+
+            <div class="section-title">
+
+                <h3>CALENDÁRIO SEMANAL</h3>
+
+            </div>
+
+            <div
+                class="calendar-grid"
+                id="calendarGrid"
+            ></div>
+
+        </section>
+
+
+        <!-- TREINOS -->
+        <section
+            id="trainingSection"
+        >
+
+            <div class="section-title">
+
+                <h3>ROTINA DE TREINOS</h3>
+
+            </div>
+
+            <div class="training-grid">
+
+
+                <!-- SEGUNDA -->
+                <div
+                    class="training-card"
+                    data-day="segunda"
+                >
+
+                    <div class="training-header">
+
+                        <h4>SEGUNDA</h4>
+
+                        <span>UPPER</span>
+
+                    </div>
+
+                    <h5>Musculação Superior</h5>
+
+                    <ul>
+
+                        <li>Supino reto</li>
+
+                        <li>Desenvolvimento</li>
+
+                        <li>Remada</li>
+
+                        <li>Rosca direta</li>
+
+                    </ul>
+
+                    <button class="finish-btn">
+
+                        CONCLUIR
+
+                    </button>
+
+                </div>
+
+
+                <!-- TERÇA -->
+                <div
+                    class="training-card"
+                    data-day="terca"
+                >
+
+                    <div class="training-header">
+
+                        <h4>TERÇA</h4>
+
+                        <span>RUN</span>
+
+                    </div>
+
+                    <h5>Corrida HIIT</h5>
+
+                    <ul>
+
+                        <li>5x tiros</li>
+
+                        <li>Descanso ativo</li>
+
+                        <li>Mobilidade</li>
+
+                    </ul>
+
+                    <div class="cardio-inputs">
+
+                        <input
+                            type="number"
+                            class="km-input"
+                            placeholder="KM"
+                        >
+
+                        <input
+                            type="text"
+                            class="time-input"
+                            placeholder="Tempo"
+                        >
+
+                    </div>
+
+                    <div class="timer-box">
+
+                        <span id="timerDisplay">
+                            00:30
+                        </span>
+
+                        <div class="timer-controls">
+
+                            <button id="startTimer">
+
+                                START
+
+                            </button>
+
+                            <button id="resetTimer">
+
+                                RESET
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button class="finish-btn">
+
+                        CONCLUIR
+
+                    </button>
+
+                </div>
+
+
+                <!-- QUARTA -->
+                <div
+                    class="training-card"
+                    data-day="quarta"
+                >
+
+                    <div class="training-header">
+
+                        <h4>QUARTA</h4>
+
+                        <span>LEGS</span>
+
+                    </div>
+
+                    <h5>Quadríceps</h5>
+
+                    <ul>
+
+                        <li>Agachamento</li>
+
+                        <li>Leg Press</li>
+
+                        <li>Afundo</li>
+
+                        <li>Panturrilha</li>
+
+                    </ul>
+
+                    <button class="finish-btn">
+
+                        CONCLUIR
+
+                    </button>
+
+                </div>
+
+
+                <!-- QUINTA -->
+                <div
+                    class="training-card"
+                    data-day="quinta"
+                >
+
+                    <div class="training-header">
+
+                        <h4>QUINTA</h4>
+
+                        <span>RECOVERY</span>
+
+                    </div>
+
+                    <h5>Recuperação Ativa</h5>
+
+                    <ul>
+
+                        <li>Caminhada</li>
+
+                        <li>Mobilidade</li>
+
+                        <li>Alongamento</li>
+
+                    </ul>
+
+                    <button class="finish-btn">
+
+                        CONCLUIR
+
+                    </button>
+
+                </div>
+
+
+                <!-- SEXTA -->
+                <div
+                    class="training-card"
+                    data-day="sexta"
+                >
+
+                    <div class="training-header">
+
+                        <h4>SEXTA</h4>
+
+                        <span>FULLBODY</span>
+
+                    </div>
+
+                    <h5>Força Geral</h5>
+
+                    <ul>
+
+                        <li>Terra</li>
+
+                        <li>Barra fixa</li>
+
+                        <li>Supino inclinado</li>
+
+                    </ul>
+
+                    <button class="finish-btn">
+
+                        CONCLUIR
+
+                    </button>
+
+                </div>
+
+
+                <!-- SÁBADO -->
+                <div
+                    class="training-card"
+                    data-day="sabado"
+                >
+
+                    <div class="training-header">
+
+                        <h4>SÁBADO</h4>
+
+                        <span>LONG RUN</span>
+
+                    </div>
+
+                    <h5>Corrida Longa</h5>
+
+                    <ul>
+
+                        <li>Ritmo leve</li>
+
+                        <li>Respiração</li>
+
+                        <li>Resistência</li>
+
+                    </ul>
+
+                    <div class="cardio-inputs">
+
+                        <input
+                            type="number"
+                            class="km-input"
+                            placeholder="KM"
+                        >
+
+                        <input
+                            type="text"
+                            class="time-input"
+                            placeholder="Tempo"
+                        >
+
+                    </div>
+
+                    <button class="finish-btn">
+
+                        CONCLUIR
+
+                    </button>
+
+                </div>
+
+
+                <!-- DOMINGO -->
+                <div
+                    class="training-card"
+                    data-day="domingo"
+                >
+
+                    <div class="training-header">
+
+                        <h4>DOMINGO</h4>
+
+                        <span>REST</span>
+
+                    </div>
+
+                    <h5>Descanso Total</h5>
+
+                    <ul>
+
+                        <li>Recuperação</li>
+
+                        <li>Sono</li>
+
+                        <li>Relaxamento</li>
+
+                    </ul>
+
+                    <button class="finish-btn">
+
+                        CONCLUIR
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- METAS -->
+        <section
+            id="goalsSection"
+        >
+
+            <div class="section-title">
+
+                <h3>METAS</h3>
+
+            </div>
+
+            <div class="goals-grid">
+
+
+                <div class="goal-card">
+
+                    <h4>KM SEMANAIS</h4>
+
+                    <input
+                        type="number"
+                        id="goalKm"
+                        placeholder="Meta KM"
+                    >
+
+                    <button class="save-goal-btn">
+
+                        Salvar
+
+                    </button>
+
+                </div>
+
+
+                <div class="goal-card">
+
+                    <h4>TREINOS</h4>
+
+                    <input
+                        type="number"
+                        id="goalWorkout"
+                        placeholder="Treinos"
+                    >
+
+                    <button class="save-goal-btn">
+
+                        Salvar
+
+                    </button>
+
+                </div>
+
+
+                <div class="goal-card">
+
+                    <h4>ÁGUA</h4>
+
+                    <input
+                        type="number"
+                        id="goalWater"
+                        placeholder="Meta diária"
+                    >
+
+                    <button class="save-goal-btn">
+
+                        Salvar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EVOLUÇÃO -->
+        <section
+            id="evolutionSection"
+        >
+
+            <div class="section-title">
+
+                <h3>EVOLUÇÃO FÍSICA</h3>
+
+            </div>
+
+            <div
+                class="dashboard-card evolution-card"
+            >
+
+                <canvas
+                    id="progressChart"
+                ></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTÓRICO -->
+        <section
+            id="historySection"
+        >
+
+            <div class="section-title">
+
+                <h3>HISTÓRICO</h3>
+
+            </div>
+
+            <div
+                class="dashboard-card history-card"
+            >
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>DATA</th>
+
+                            <th>TREINO</th>
+
+                            <th>KM</th>
+
+                            <th>ÁGUA</th>
+
+                            <th>PESO</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SOM -->
+    <audio id="clickSound">
+
+        <source
+            src="sounds/click.mp3"
+            type="audio/mp3"
+        >
+
+    </audio>
+
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>
